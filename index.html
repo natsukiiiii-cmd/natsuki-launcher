@@ -177,8 +177,8 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:14px;border-top:1px soli
   <div class="feat">
     <div class="f a big">
       <h3>Любой загрузчик</h3>
-      <p>Выбираешь версию игры и загрузчик, остальное лаунчер скачает сам. Fabric и Forge можно сразу с OptiFine.</p>
-      <div class="tags"><span>Vanilla</span><span>Fabric</span><span>Forge</span><span>NeoForge</span><span>Fabric + OptiFine</span><span>Forge + OptiFine</span></div>
+      <p>Выбираешь версию игры и загрузчик, остальное лаунчер скачает сам. У Fabric и Forge есть режимы для FPS: лаунчер сам ставит Sodium, Lithium и FerriteCore (Fabric) или Embeddium и FerriteCore (Forge).</p>
+      <div class="tags"><span>Vanilla</span><span>Fabric</span><span>Forge</span><span>NeoForge</span><span>Fabric + FPS-моды</span><span>Forge + FPS-моды</span></div>
     </div>
     <div class="f b"><h3>Свои сборки</h3><p>У каждой сборки своя версия, свои моды и своя папка. Создавай и удаляй сколько нужно.</p></div>
     <div class="f c"><h3>Каталог модов</h3><p>Поиск по Modrinth прямо в лаунчере. Недостающие библиотеки докачиваются автоматически, так что игра не падает из-за забытого мода.</p></div>
@@ -203,7 +203,7 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:14px;border-top:1px soli
 
 <section id="download" style="text-align:center">
   <h2>Скачать Natsuki Launcher</h2>
-  <p class="sub" style="margin-inline:auto">Версия 2.5 для Windows. Бесплатно.</p>
+  <p class="sub" style="margin-inline:auto" id="ver">Для Windows. Бесплатно.</p>
   <a class="btn" href="#download" id="dl2">Скачать для Windows</a>
   <div class="note" id="dlnote2" role="status"></div>
 </section>
@@ -213,7 +213,7 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:14px;border-top:1px soli
 </div>
 
 <script>
-const DOWNLOAD_URL = "https://github.com/natsukiiiii-cmd/natsuki-launcher/releases/download/v2.5/NatsukiLauncher_Setup.exe";
+const DOWNLOAD_URL = "https://github.com/natsukiiiii-cmd/natsuki-launcher/releases/latest/download/NatsukiLauncher_Setup.exe";
 function wireDownload(btn, note){
   btn.addEventListener("click", e => {
     if (DOWNLOAD_URL) { btn.href = DOWNLOAD_URL; btn.target = "_blank"; btn.rel = "noopener"; return; }
@@ -223,6 +223,11 @@ function wireDownload(btn, note){
 }
 wireDownload(document.getElementById("dl"), document.getElementById("dlnote"));
 wireDownload(document.getElementById("dl2"), document.getElementById("dlnote2"));
+
+fetch("https://api.github.com/repos/natsukiiiii-cmd/natsuki-launcher/releases/latest")
+  .then(r => r.json())
+  .then(d => { if (d.tag_name) document.getElementById("ver").textContent = "Версия " + d.tag_name.replace(/^v/i, "") + " для Windows. Бесплатно."; })
+  .catch(() => {});
 
 const root = document.documentElement;
 document.querySelectorAll(".sw").forEach(b => b.addEventListener("click", () => {

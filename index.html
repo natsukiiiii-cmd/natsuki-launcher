@@ -109,7 +109,11 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:14px;border-top:1px soli
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-</head>
+<style>
+.win{position:relative}.menu li,.sel,.avatar,.nick{cursor:pointer}
+.toast{position:absolute;left:12px;right:12px;top:45%;z-index:20;padding:14px;border-radius:12px;background:#1b1218f7;color:#fff;border:1px solid var(--accent);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style></head>
 <body>
 <div class="wrap">
 <header>
@@ -157,6 +161,7 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:14px;border-top:1px soli
           <input type="range" id="ram" min="1" max="16" value="6" style="--p:33.3%" aria-label="Память">
           <button class="chk" role="checkbox" aria-checked="true"><i></i>Свет в руке (LambDynamicLights)</button>
           <button class="chk" role="checkbox" aria-checked="false"><i></i>Игра с друзьями (e4mc)</button>
+          <button class="chk" role="checkbox" aria-checked="false"><i></i>Голосовой чат (Simple Voice Chat)</button>
           <button class="chk" role="checkbox" aria-checked="false"><i></i>Снапшоты</button>
           <button class="chk" role="checkbox" aria-checked="false"><i></i>Ely.by</button>
           <div class="rpc"><input id="st" type="text" maxlength="60" placeholder="Свой статус в Discord" aria-label="Свой статус в Discord"><button class="lnk" id="chkd">Проверить</button></div>
@@ -175,9 +180,13 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:14px;border-top:1px soli
   <h2>Что внутри</h2>
   <p class="sub">Всё, что обычно приходится собирать из пяти программ, уже в лаунчере.</p>
   <div class="feat">
+    <div class="f c"><h3>Серверы</h3><p>Список серверов с онлайном и запуск сразу на нужный.</p></div>
+    <div class="f c"><h3>Миры и откат</h3><p>Бэкап и восстановление миров, откат модов после неудачного обновления.</p></div>
+    <div class="f c"><h3>Сборки под себя</h3><p>Клонирование, своя память, аргументы Java и размер окна.</p></div>
+    <div class="f c"><h3>Достижения</h3><p>Награды за часы в игре, моды и сборки.</p></div>
     <div class="f a big">
       <h3>Любой загрузчик</h3>
-      <p>Выбираешь версию игры и загрузчик, остальное лаунчер скачает сам. У Fabric и Forge есть режимы для FPS: лаунчер сам ставит Sodium, Lithium и FerriteCore (Fabric) или Embeddium и FerriteCore (Forge).</p>
+      <p>Выбираешь версию игры и загрузчик, остальное лаунчер скачает сам. Для Fabric и Forge есть режимы с модами для FPS: Sodium или Embeddium, Entity Culling, ImmediatelyFast и другие. В FabricOptiFine есть Iris для шейдеров и соединённые текстуры.</p>
       <div class="tags"><span>Vanilla</span><span>Fabric</span><span>Forge</span><span>NeoForge</span><span>Fabric + FPS-моды</span><span>Forge + FPS-моды</span></div>
     </div>
     <div class="f b"><h3>Свои сборки</h3><p>У каждой сборки своя версия, свои моды и своя папка. Создавай и удаляй сколько нужно.</p></div>
@@ -201,9 +210,15 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:14px;border-top:1px soli
   </ol>
 </section>
 
+<section id="voicechat" style="text-align:center">
+  <h2>Голосовой чат</h2>
+  <p class="sub" style="margin-inline:auto">Simple Voice Chat позволяет говорить с друзьями прямо в игре. Мод нужен и на сервере.</p>
+  <a class="btn" href="https://modrinth.com/plugin/simple-voice-chat" target="_blank" rel="noopener">Мод Simple Voice Chat</a>
+</section>
+
 <section id="download" style="text-align:center">
   <h2>Скачать Natsuki Launcher</h2>
-  <p class="sub" style="margin-inline:auto" id="ver">Для Windows. Бесплатно.</p>
+  <p class="sub" style="margin-inline:auto">Версия 2.7 для Windows. Бесплатно.</p>
   <a class="btn" href="#download" id="dl2">Скачать для Windows</a>
   <div class="note" id="dlnote2" role="status"></div>
 </section>
@@ -213,7 +228,7 @@ footer{padding:34px 0 46px;color:var(--muted);font-size:14px;border-top:1px soli
 </div>
 
 <script>
-const DOWNLOAD_URL = "https://github.com/natsukiiiii-cmd/natsuki-launcher/releases/latest/download/NatsukiLauncher_Setup.exe";
+const DOWNLOAD_URL = "https://github.com/natsukiiiii-cmd/natsuki-launcher/releases/download/v2.7/NatsukiLauncher_Setup.exe";
 function wireDownload(btn, note){
   btn.addEventListener("click", e => {
     if (DOWNLOAD_URL) { btn.href = DOWNLOAD_URL; btn.target = "_blank"; btn.rel = "noopener"; return; }
@@ -223,11 +238,6 @@ function wireDownload(btn, note){
 }
 wireDownload(document.getElementById("dl"), document.getElementById("dlnote"));
 wireDownload(document.getElementById("dl2"), document.getElementById("dlnote2"));
-
-fetch("https://api.github.com/repos/natsukiiiii-cmd/natsuki-launcher/releases/latest")
-  .then(r => r.json())
-  .then(d => { if (d.tag_name) document.getElementById("ver").textContent = "Версия " + d.tag_name.replace(/^v/i, "") + " для Windows. Бесплатно."; })
-  .catch(() => {});
 
 const root = document.documentElement;
 document.querySelectorAll(".sw").forEach(b => b.addEventListener("click", () => {
@@ -315,5 +325,15 @@ document.getElementById("chkd").addEventListener("click", showD);
   })(last);
 })();
 </script>
-</body>
+<script>
+(function(){
+const win=document.querySelector('.win'),t=document.createElement('div');
+t.className='toast';t.setAttribute('role','status');win.append(t);let timer;
+function say(e){e.preventDefault();e.stopImmediatePropagation();
+t.textContent='Это только сайт с макетом: здесь ничего нельзя скачать или запустить.';
+t.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('on'),2500)}
+win.addEventListener('click',e=>{if(e.target.closest('.menu li,.sel,.play,.chk,.lnk,.avatar,.nick'))say(e)},true);
+const p=win.querySelector('.play');p.removeAttribute('tabindex');
+})();
+</script></body>
 </html>
